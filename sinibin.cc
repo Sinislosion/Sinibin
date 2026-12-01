@@ -5,6 +5,8 @@
 #include <cstring>
 
 int main(int argc, char** argv) {
+    
+    bool plaintext = false;
 
     if (argc < 4) {
         std::cout << "USAGE: name var_name export_path <plaintext>" << std::endl;
@@ -16,6 +18,7 @@ int main(int argc, char** argv) {
             std::cout << "USAGE: name var_name export_path <plaintext>" << std::endl;
             return 2;
         }
+        plaintext = true;
     }
 
     std::ifstream f(argv[1], std::ios::binary | std::ios::ate);
@@ -27,7 +30,7 @@ int main(int argc, char** argv) {
     std::string vname = argv[2];
     std::string expPath = argv[3];
     std::string s;
-    if (strcmp(argv[4], "plaintext") != 0) {
+    if (plaintext) {
         s += "#pragma once\n#include <stdlib.h>\n\nconst unsigned char " + vname + "[] = {\n";
     } else {
         s += "#pragma once\n#include <stdlib.h>\n\nconst char " + vname + "[] = {\n";
@@ -40,7 +43,7 @@ int main(int argc, char** argv) {
     s += "\t";
 
     for (size_t i = 0; i < sz; i++) {
-        if (strcmp(argv[4], "plaintext") != 0) {
+        if (plaintext) {
             s += std::to_string(static_cast<unsigned char>(b[i]));
         } else {
             s += "'";
@@ -61,7 +64,7 @@ int main(int argc, char** argv) {
         }
     }
 
-    if (strcmp(argv[4], "plaintext") == 0) {
+    if (plaintext) {
         s += ",'\\0'";
     }
 
