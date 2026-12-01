@@ -1,0 +1,4 @@
+C:/Users/Baroness/Projects/sinibin/build/CMakeFiles/sinibin.dir
+C:/Users/Baroness/Projects/sinibin/build/CMakeFiles/sinibin_gen.dir
+C:/Users/Baroness/Projects/sinibin/build/CMakeFiles/edit_cache.dir
+C:/Users/Baroness/Projects/sinibin/build/CMakeFiles/rebuild_cache.dir

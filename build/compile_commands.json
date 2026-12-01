@@ -1,0 +1,8 @@
+[
+{
+  "directory": "C:/Users/Baroness/Projects/sinibin/build",
+  "command": "C:\\msys64\\mingw64\\bin\\clang++.exe -g -std=gnu++11 -o CMakeFiles\\sinibin.dir\\sinibin.cc.obj -c C:\\Users\\Baroness\\Projects\\sinibin\\sinibin.cc",
+  "file": "C:/Users/Baroness/Projects/sinibin/sinibin.cc",
+  "output": "C:/Users/Baroness/Projects/sinibin/build/CMakeFiles/sinibin.dir/sinibin.cc.obj"
+}
+]
