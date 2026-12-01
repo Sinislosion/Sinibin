@@ -1,0 +1,46 @@
+#include <fstream>
+#include <iostream>
+#include <vector>
+#include <string>
+
+int main(int argc, char** argv) {
+
+    if (argc < 4) {
+        std::cout << "USAGE: name var_name export_path" << std::endl;
+        return 1;
+    }
+
+    std::ifstream f(argv[1], std::ios::binary | std::ios::ate);
+    if (!f) {
+        std::cerr << "Failed to open file at " << argv[1] << std::endl;
+    }
+    size_t sz = f.tellg();
+
+    std::string vname = argv[2];
+    std::string expPath = argv[3];
+    std::string s = "#pragma once\nconst unsigned char " + vname + "[] = {\n";
+    std::vector<char> b(sz + 1);
+
+    f.seekg(0, std::ios::beg);
+    f.read(b.data(), sz);
+
+    s += "\t";
+
+    for (size_t i = 0; i < sz; i++) {
+        s += std::to_string(static_cast<unsigned char>(b[i]));
+        if (i != sz - 1) {
+            s += ", ";
+        }
+        if (((i % 8) == 0) && i != 0) {
+            s += "\n\t";
+        }
+    }
+
+    s += "\n};\n";
+
+    std::ofstream exp(expPath + "/" + vname + ".h");
+    exp << s;
+    exp.close();
+
+    return 0;
+}
