@@ -10,7 +10,14 @@ project(sinibin-example)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_subdirectory(sinibin)
+fetchcontent_declare(
+    sinibin
+    GIT_REPOSITORY https://github.com/Sinislosion/Sinibin
+    GIT_TAG cac6cfa6a338d4518c4d56246f02fc0a2b4c4277
+)
+
+fetchcontent_makeavailable(sinibin)
+
 
 # The first argument is the file path
 # relative to the root source directory.
