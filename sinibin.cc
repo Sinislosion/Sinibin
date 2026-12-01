@@ -28,9 +28,9 @@ int main(int argc, char** argv) {
     std::string expPath = argv[3];
     std::string s;
     if (strcmp(argv[4], "plaintext") != 0) {
-        s += "#pragma once\n#include <cstddef>\n\nconst unsigned char " + vname + "[] = {\n";
+        s += "#pragma once\n#include <cstdlib>\n\nconst unsigned char " + vname + "[] = {\n";
     } else {
-        s += "#pragma once\n#include <cstddef>\n\nconst char " + vname + "[] = {\n";
+        s += "#pragma once\n#include <cstdlib>\n\nconst char " + vname + "[] = {\n";
     }
     std::vector<char> b(sz + 1);
 
