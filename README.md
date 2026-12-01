@@ -13,7 +13,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 fetchcontent_declare(
     sinibin
     GIT_REPOSITORY https://github.com/Sinislosion/Sinibin
-    GIT_TAG cac6cfa6a338d4518c4d56246f02fc0a2b4c4277
 )
 
 fetchcontent_makeavailable(sinibin)
