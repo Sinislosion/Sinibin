@@ -1,7 +1,7 @@
 # Sinibin
 This is a simple incbin-like implimentation that allows you to embed files into an executable and access them easily
 
-## Usage:
+## Usage
 CMakeLists.txt:
 ```
 cmake_minimum_required(VERSION 4.0)
