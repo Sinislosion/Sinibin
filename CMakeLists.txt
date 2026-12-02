@@ -5,7 +5,8 @@ project(sinibin)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(sinibin sinibin.cc)
+add_executable(sinibin src/main.cc src/sinibin.cc)
+target_include_directories(sinibin PRIVATE include)
 
 add_custom_target(sinibin_gen)
 
