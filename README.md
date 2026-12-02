@@ -3,7 +3,7 @@ This is a simple incbin-like implimentation that allows you to embed files into 
 
 ## Usage
 CMakeLists.txt:
-```
+```cmake
 cmake_minimum_required(VERSION 4.0)
 
 project(sinibin-example)
@@ -37,7 +37,7 @@ add_dependencies(sinibin-example sinibin_gen)
 
 ```
 Source Code:
-```
+```c
 #include <globalVertShader.h>
 #include <testData.h>
 #include <stdio.h>
